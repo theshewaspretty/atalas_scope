@@ -24,11 +24,9 @@ function TokenCreated({ token, expires, onClose }: { token: string; expires: str
   const https = u.protocol === 'https:'
   const host = u.hostname
   const port = u.port || (https ? '443' : '80')
-  const flag = https ? '' : ' --http --allow-insecure-http'
-  const winOneShot = `# Admin PowerShell — one command (no inbound port on the client)\n.\\install.ps1 -Server ${host} -Port ${port} -Token '${token}'${https ? '' : ' -Http'}`
-  const linuxOneShot = `# root — one command (systemd)\nsudo ./install.sh --server ${host} --port ${port} --token '${token}'${https ? '' : ' --http'}`
-  const winManual = `$env:INFRA_AGENT_TOKEN = '${token}'\npython -m infra_agent install --server ${host} --port ${port}${flag}\nRemove-Item Env:INFRA_AGENT_TOKEN`
-  const linuxManual = `export INFRA_AGENT_TOKEN='${token}'\npython3 -m infra_agent install --server ${host} --port ${port}${flag}\nunset INFRA_AGENT_TOKEN`
+  const winOneShot = `# Admin PowerShell — InfraAgent.exe + install.ps1 only (no Python)\n.\\install.ps1 -Server ${host} -Port ${port} -Token '${token}'${https ? '' : ' -Http'}`
+  const linuxOneShot = `# root — infra-agent binary + install.sh only (no Python)\nsudo bash ./install.sh --server ${host} --port ${port} --token '${token}'${https ? '' : ' --http'}`
+  const prep = `# Prepare binaries once (build PC or GitHub Release), then copy to the target:\n#   Linux:   infra-agent + install.sh\n#   Windows: InfraAgent.exe + install.ps1\n# Build: ./agent/install/build_linux.sh   or   .\\agent\\install\\build_windows_exe.ps1`
   return (
     <Modal title="등록 토큰이 발급되었습니다" onClose={onClose} wide footer={<button className="btn btn-primary" onClick={onClose}>토큰을 안전하게 보관했습니다</button>}>
       <div className="space-y-3">
@@ -36,14 +34,13 @@ function TokenCreated({ token, expires, onClose }: { token: string; expires: str
           토큰 원문은 <b>지금 한 번만</b> 표시됩니다. 서버에는 해시만 저장되므로 창을 닫으면 다시 볼 수 없습니다. {expires && <>만료: {fmtDate(expires)}</>}
         </div>
         <p className="text-[12.5px] text-slate-300">
-          Agent는 <b>인바운드 포트를 열지 않습니다</b>. 클라이언트는 이 서버(<code>{host}:{port}</code>)로만 아웃바운드 연결합니다.
-          설치 스크립트는 저장소 <code>agent/install/</code>에 있습니다. Windows EXE는 <code>build_windows_exe.ps1</code>로 빌드합니다.
+          Agent는 <b>인바운드 포트를 열지 않습니다</b>. 대상 서버에는 <b>Python이 필요 없습니다</b> — 바이너리만 복사해 설치합니다.
+          클라이언트는 이 서버(<code>{host}:{port}</code>)로만 아웃바운드 연결합니다.
         </p>
         <CopyBlock label="등록 토큰" text={token} />
-        <CopyBlock label="Windows 원클릭 (install.ps1, 관리자 권장)" text={winOneShot} />
-        <CopyBlock label="Linux 원클릭 (install.sh, root 권장)" text={linuxOneShot} />
-        <CopyBlock label="Windows (Python 직접)" text={winManual} />
-        <CopyBlock label="Linux (Python 직접)" text={linuxManual} />
+        <CopyBlock label="바이너리 준비" text={prep} />
+        <CopyBlock label="Windows 설치 (관리자)" text={winOneShot} />
+        <CopyBlock label="Linux 설치 (root)" text={linuxOneShot} />
         {!https && (
           <p className="text-[12px] text-red-300">
             현재 이 서버는 HTTP로 접속 중입니다. 위 명령의 --http 는 로컬/시험용입니다. 운영 환경에서는 TLS를 구성한 뒤 https:// 주소로 등록하세요.

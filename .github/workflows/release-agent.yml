@@ -1,4 +1,4 @@
-name: Release Windows Agent EXE
+name: Release Agent Binaries
 
 on:
   release:
@@ -19,14 +19,12 @@ jobs:
           python -m pip install -U pip pyinstaller
           pip install -r agent/requirements.txt
           ./agent/install/build_windows_exe.ps1
-      - name: Upload artifact
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
           name: InfraAgent-windows
           path: |
             agent/dist/InfraAgent.exe
             agent/install/install.ps1
-            agent/install/README.md
       - name: Attach to GitHub Release
         if: github.event_name == 'release'
         uses: softprops/action-gh-release@v2
@@ -34,3 +32,29 @@ jobs:
           files: |
             agent/dist/InfraAgent.exe
             agent/install/install.ps1
+
+  linux-bin:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Build infra-agent
+        run: |
+          chmod +x agent/install/build_linux.sh
+          ./agent/install/build_linux.sh
+          cp agent/dist/infra-agent agent/dist/infra-agent-linux-x64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: InfraAgent-linux
+          path: |
+            agent/dist/infra-agent-linux-x64
+            agent/install/install.sh
+      - name: Attach to GitHub Release
+        if: github.event_name == 'release'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            agent/dist/infra-agent-linux-x64
+            agent/install/install.sh

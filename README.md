@@ -94,25 +94,37 @@ cp backend/.env.example backend/.env
 
 ## Install agents (clients)
 
-Agents are **read-only** and open **no inbound port**. You only set the **server host + port**.
+Agents are **read-only**, open **no inbound port**, and need **no Python on the target**.
+Copy the prebuilt binary + install script only.
 
 1. UI → **Agent Management → Issue enrollment token** (`iit_…` shown once)
-2. On the target host:
+2. Put these files on the target (from `agent/install/` or GitHub Release):
 
-**Windows** (admin PowerShell) — Python or prebuilt `InfraAgent.exe`:
-
-```powershell
-cd agent\install
-.\install.ps1 -Server inventory.example.com -Port 8443 -Token 'iit_...'
-```
+| OS | Files |
+|---|---|
+| Linux | `infra-agent` + `install.sh` |
+| Windows | `InfraAgent.exe` + `install.ps1` |
 
 **Linux** (root):
 
 ```bash
-sudo ./agent/install/install.sh --server inventory.example.com --port 8443 --token 'iit_...'
+cd /path/to/agent/install
+sudo bash ./install.sh --server inventory.example.com --port 8443 --token 'iit_...'
+# lab HTTP:
+sudo bash ./install.sh --server 10.160.102.252 --port 8000 --token 'iit_...' --http
 ```
 
-Build the Windows EXE (optional): `.\agent\install\build_windows_exe.ps1`  
+**Windows** (admin PowerShell):
+
+```powershell
+cd C:\path\to\agent\install
+.\install.ps1 -Server inventory.example.com -Port 8443 -Token 'iit_...'
+# lab HTTP:
+.\install.ps1 -Server 10.160.102.252 -Port 8000 -Token 'iit_...' -Http
+```
+
+Build binaries on a build PC / CI (not on every target):  
+`./agent/install/build_linux.sh` · `.\agent\install\build_windows_exe.ps1`  
 Details: [agent/install/README.md](agent/install/README.md)
 
 ---

@@ -18,8 +18,12 @@ initial_admin_password.txt
 backend/data/agent-local/
 agent/dist/
 agent/build/
+# Built agent binaries are large; prefer GitHub Releases.
+# Linux binary may be force-added for lab convenience: agent/install/infra-agent
 agent/install/InfraAgent.exe
 agent/*.spec.bak
+agent/infra-agent.spec
+
 
 # --- python -------------------------------------------------------------------
 __pycache__/
