@@ -1,0 +1,56 @@
+# --- secrets & runtime (NEVER commit) -----------------------------------------
+backend/data/
+backend/.env
+.env
+.env.*
+!.env.example
+!**/.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+agent.json
+**/token.txt
+**/enrollment*.txt
+initial_admin_password.txt
+
+# Agent local credentials / build artifacts
+backend/data/agent-local/
+agent/dist/
+agent/build/
+agent/install/InfraAgent.exe
+agent/*.spec.bak
+
+# --- python -------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.venv/
+venv/
+
+# --- frontend -----------------------------------------------------------------
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# --- OS / IDE -----------------------------------------------------------------
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.log
+
+# --- misc ---------------------------------------------------------------------
+*.sqlite
+*.db
+*.db-shm
+*.db-wal
+coverage/
+htmlcov/
+dist/
+build/

@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-navy-950 text-slate-200 font-sans text-[13px] antialiased;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #22355c;
+    border-radius: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  a {
+    @apply text-accent-soft hover:text-sky-300;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-navy-850 border border-navy-700 rounded-lg;
+  }
+  .card-title {
+    @apply text-[12px] font-semibold tracking-wide text-slate-400 uppercase;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-md border border-navy-600 bg-navy-800 px-3 py-1.5 text-[12.5px] font-medium text-slate-200 transition hover:bg-navy-700 hover:border-navy-500 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply border-blue-500 bg-blue-600 text-white hover:bg-blue-500 hover:border-blue-400;
+  }
+  .btn-danger {
+    @apply border-red-700 bg-red-900/40 text-red-200 hover:bg-red-800/60 hover:border-red-500;
+  }
+  .btn-sm {
+    @apply px-2 py-1 text-[11.5px];
+  }
+  .input {
+    @apply w-full rounded-md border border-navy-600 bg-navy-900 px-2.5 py-1.5 text-[12.5px] text-slate-100 placeholder:text-slate-500 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500;
+  }
+  .label {
+    @apply mb-1 block text-[11.5px] font-medium text-slate-400;
+  }
+  .pill {
+    @apply inline-flex items-center whitespace-nowrap rounded px-1.5 py-0.5 text-[11px] font-medium leading-4;
+  }
+  .th {
+    @apply sticky top-0 z-10 whitespace-nowrap border-b border-navy-600 bg-navy-800 px-3 py-2 text-left text-[11.5px] font-semibold text-slate-300;
+  }
+  .td {
+    @apply border-b border-navy-700/70 px-3 py-1.5 align-top;
+  }
+  .kv {
+    @apply grid grid-cols-[150px_1fr] gap-x-3 gap-y-1.5 text-[12.5px];
+  }
+  .kv > dt {
+    @apply text-slate-400;
+  }
+  .kv > dd {
+    @apply break-all text-slate-100;
+  }
+}
+
+/* React Flow (topology) dark theme */
+.react-flow {
+  --xy-background-color: #060b18;
+  --xy-edge-label-background-color: #0a1224;
+  --xy-edge-label-color: #cbd5e1;
+  --xy-controls-button-background-color: #111d3a;
+  --xy-controls-button-background-color-hover: #182848;
+  --xy-controls-button-color: #cbd5e1;
+  --xy-controls-button-border-color: #22355c;
+  --xy-minimap-background-color: #0a1224;
+  --xy-minimap-mask-background-color: rgba(6, 11, 24, 0.7);
+  --xy-node-border-radius: 8px;
+}
+.react-flow__attribution {
+  display: none;
+}
+.react-flow__node-env,
+.react-flow__node-subnet,
+.react-flow__node-server,
+.react-flow__node-host {
+  padding: 0;
+  border: none;
+  background: transparent;
+}

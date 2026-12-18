@@ -1,0 +1,9 @@
+name: infra_inventory
+channels:
+  - defaults
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - -r backend/requirements.txt
+      - -r agent/requirements.txt
