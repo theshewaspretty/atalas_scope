@@ -4,7 +4,7 @@
 # Place the prebuilt binary `infra-agent` next to this script (from GitHub Releases
 # or build_linux.sh), then:
 #
-#   sudo bash ./install.sh --server 10.160.102.252 --port 8000 --token 'iit_...' --http
+#   sudo bash ./install.sh --server inventory.example.com --port 8000 --token 'iit_...' --http
 #   sudo bash ./install.sh --server inventory.example.com --port 443 --token 'iit_...'
 #
 # The agent opens NO inbound ports. Only outbound HTTPS/HTTP to the server.

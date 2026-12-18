@@ -160,7 +160,7 @@ Set-ExecutionPolicy -Scope Process Bypass
 #    -Server / -Port = 중앙 서버
 #    -Token = 웹 Agent Management → 토큰 발급 (iit_...)
 #    HTTP 서버면 -Http 필수
-.\install.ps1 -Server 10.160.102.252 -Port 8000 -Token 'iit_...' -Http
+.\install.ps1 -Server inventory.example.com -Port 8000 -Token 'iit_...' -Http
 
 # HTTPS 운영 예 ( -Http 없음 ):
 # .\install.ps1 -Server inventory.example.com -Port 443 -Token 'iit_...'

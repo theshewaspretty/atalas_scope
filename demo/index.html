@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Infra Inventory — See every server. Know what is actually vulnerable.</title>
+  <meta name="description" content="Open-source self-hosted CMDB, ITAM, and vulnerability management. Read-only Windows/Linux agents. NVD, CVSS, CISA KEV, KISA matching with honest needs-review." />
+  <meta property="og:title" content="Infra Inventory" />
+  <meta property="og:description" content="Self-hosted inventory + vulnerability management. No remote shell. Confirmed vs inferred topology. MIT." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b1220;
+      --bg2: #111a2e;
+      --ink: #e8eef8;
+      --muted: #8b9bb8;
+      --line: rgba(148, 163, 184, 0.18);
+      --accent: #38bdf8;
+      --accent2: #f59e0b;
+      --danger: #f87171;
+      --ok: #34d399;
+      --max: 1080px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "DM Sans", system-ui, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 600px at 10% -10%, rgba(56, 189, 248, 0.12), transparent 55%),
+        radial-gradient(900px 500px at 90% 0%, rgba(245, 158, 11, 0.08), transparent 50%),
+        linear-gradient(180deg, #070b14 0%, var(--bg) 40%, #0a101c 100%);
+      min-height: 100vh;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { width: min(100% - 2rem, var(--max)); margin-inline: auto; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.25rem 0; border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      display: flex; align-items: baseline; gap: 0.65rem;
+      font-weight: 700; letter-spacing: -0.02em; color: var(--ink);
+      text-decoration: none;
+    }
+    .brand span { font-size: 0.75rem; font-weight: 500; color: var(--muted); }
+    nav { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.9rem; }
+    nav a { color: var(--muted); text-decoration: none; }
+    nav a:hover { color: var(--ink); }
+
+    .hero {
+      padding: 4.5rem 0 2.5rem;
+      display: grid;
+      gap: 1.25rem;
+      max-width: 40rem;
+    }
+    .hero h1 {
+      margin: 0;
+      font-family: "Instrument Serif", Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+    .hero h1 em { font-style: italic; color: var(--accent); }
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.55;
+      max-width: 36rem;
+    }
+    .cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.5rem; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0.7rem 1.15rem; border-radius: 0.4rem;
+      font-weight: 600; font-size: 0.95rem; text-decoration: none;
+      border: 1px solid transparent; transition: transform .15s ease, background .15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); text-decoration: none; }
+    .btn-primary { background: var(--accent); color: #041018; }
+    .btn-primary:hover { background: #7dd3fc; }
+    .btn-ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+    .btn-ghost:hover { border-color: var(--muted); color: #fff; }
+    .badges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.25rem; }
+    .badge {
+      font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase;
+      color: var(--muted); border: 1px solid var(--line); padding: 0.28rem 0.55rem; border-radius: 999px;
+    }
+
+    .stage {
+      margin: 2rem 0 3.5rem;
+      border: 1px solid var(--line);
+      border-radius: 0.75rem;
+      overflow: hidden;
+      background: #05080f;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.45);
+    }
+    .stage img { display: block; width: 100%; height: auto; }
+    .stage figcaption {
+      padding: 0.75rem 1rem; font-size: 0.85rem; color: var(--muted);
+      border-top: 1px solid var(--line); background: rgba(255,255,255,0.02);
+    }
+
+    section { padding: 2.75rem 0; border-top: 1px solid var(--line); }
+    section h2 {
+      margin: 0 0 0.75rem;
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: clamp(1.7rem, 3vw, 2.2rem);
+      font-weight: 400;
+    }
+    section .lead { color: var(--muted); margin: 0 0 1.5rem; max-width: 38rem; line-height: 1.5; }
+
+    .shots {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    @media (max-width: 720px) { .shots { grid-template-columns: 1fr; } }
+    .shot {
+      border: 1px solid var(--line); border-radius: 0.6rem; overflow: hidden; background: #05080f;
+    }
+    .shot img { width: 100%; display: block; }
+    .shot p {
+      margin: 0; padding: 0.65rem 0.85rem; font-size: 0.82rem; color: var(--muted);
+      border-top: 1px solid var(--line);
+    }
+
+    .grid3 {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem;
+    }
+    @media (max-width: 800px) { .grid3 { grid-template-columns: 1fr; } }
+    .card {
+      border: 1px solid var(--line); border-radius: 0.6rem; padding: 1.1rem 1.15rem;
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), transparent);
+    }
+    .card h3 { margin: 0 0 0.4rem; font-size: 1rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+    .dot { display: inline-block; width: 0.55rem; height: 0.55rem; border-radius: 50%; margin-right: 0.35rem; }
+    .dot.ok { background: var(--ok); }
+    .dot.warn { background: var(--accent2); }
+    .dot.bad { background: var(--danger); }
+
+    pre {
+      margin: 0;
+      padding: 1rem 1.1rem;
+      border-radius: 0.55rem;
+      border: 1px solid var(--line);
+      background: #05080f;
+      overflow-x: auto;
+      font-size: 0.82rem;
+      line-height: 1.55;
+      color: #dbe7f7;
+    }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+    footer {
+      padding: 2.5rem 0 3rem; border-top: 1px solid var(--line);
+      color: var(--muted); font-size: 0.85rem;
+      display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./index.html">Infra Inventory <span>CMDB · ITAM · Vuln</span></a>
+      <nav>
+        <a href="#demo">Demo</a>
+        <a href="#features">Features</a>
+        <a href="#start">Quick start</a>
+        <a href="https://github.com/theshewaspretty/atalas_scope">GitHub</a>
+      </nav>
+    </header>
+
+    <div class="hero">
+      <h1>See every server.<br /><em>Know what is actually vulnerable.</em></h1>
+      <p>
+        Open-source, self-hosted inventory and vulnerability management for on-prem and cloud fleets.
+        Read-only agents. Honest matching — uncertain results stay labeled <strong style="color:var(--ink)">needs review</strong>.
+      </p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://github.com/theshewaspretty/atalas_scope">Star on GitHub</a>
+        <a class="btn btn-ghost" href="#start">Run with Docker</a>
+      </div>
+      <div class="badges">
+        <span class="badge">MIT License</span>
+        <span class="badge">Self-hosted</span>
+        <span class="badge">Windows + Linux agents</span>
+        <span class="badge">NVD · CVSS · CISA KEV · KISA</span>
+      </div>
+    </div>
+
+    <figure class="stage" id="demo">
+      <img src="../docs/screenshots/demo.gif" alt="Product walkthrough: dashboard, topology, servers, CVSS, agents" width="1080" height="610" />
+      <figcaption>~40s walkthrough — Dashboard → Topology → Servers → CVSS → Agents (sample data labeled in UI)</figcaption>
+    </figure>
+
+    <section id="shots">
+      <h2>Product screens</h2>
+      <p class="lead">Screenshots from a local demo build. Sample assets are marked in the UI and kept separate from real agent data.</p>
+      <div class="shots">
+        <figure class="shot">
+          <img src="../docs/screenshots/01-dashboard.png" alt="Dashboard" />
+          <p>Dashboard — fleet &amp; severity at a glance</p>
+        </figure>
+        <figure class="shot">
+          <img src="../docs/screenshots/02-topology.png" alt="Topology" />
+          <p>Topology — confirmed vs inferred links</p>
+        </figure>
+        <figure class="shot">
+          <img src="../docs/screenshots/03-servers.png" alt="Server inventory" />
+          <p>Server inventory — search, filter, Excel</p>
+        </figure>
+        <figure class="shot">
+          <img src="../docs/screenshots/04-vulnerabilities.png" alt="CVSS findings" />
+          <p>CVSS findings — KEV-aware prioritization</p>
+        </figure>
+      </div>
+    </section>
+
+    <section id="features">
+      <h2>Built for operators who distrust black boxes</h2>
+      <p class="lead">No remote shell. No silent “critical” without version evidence.</p>
+      <div class="grid3">
+        <article class="card">
+          <h3><span class="dot ok"></span>Read-only agents</h3>
+          <p>Windows EXE / Linux binary only. No inbound port on clients. Process secrets masked before upload.</p>
+        </article>
+        <article class="card">
+          <h3><span class="dot warn"></span>Honest matching</h3>
+          <p>NVD / CVSS / CISA KEV / KISA / EOL. Uncertain CPE or distro backports → <em>needs review</em>, not fake certainty.</p>
+        </article>
+        <article class="card">
+          <h3><span class="dot bad"></span>One topology</h3>
+          <p>On-prem and cloud VPCs in one map. Solid lines = observed sockets; dashed = inferred from config.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="start">
+      <h2>Quick start</h2>
+      <p class="lead">Replace the placeholder password. Point agents at <code>https://inventory.example.com</code> in production (TLS).</p>
+      <pre><code>git clone https://github.com/theshewaspretty/atalas_scope.git
+cd atalas_scope
+export POSTGRES_PASSWORD='change-me-to-a-strong-secret'
+docker compose up --build -d
+# UI: http://127.0.0.1:8000
+# admin password: docker compose exec app cat /app/backend/data/initial_admin_password.txt</code></pre>
+      <p class="lead" style="margin-top:1.25rem">Agent on a host (binary only — no Python on the target):</p>
+      <pre><code># Linux
+sudo bash ./install.sh --server inventory.example.com --port 443 --token 'iit_...'
+
+# Windows (Admin PowerShell)
+.\install.ps1 -Server inventory.example.com -Port 443 -Token 'iit_...'
+
+# Lab HTTP only (explicit):
+# sudo bash ./install.sh --server inventory.example.com --port 8000 --token 'iit_...' --http</code></pre>
+    </section>
+
+    <footer>
+      <div>Infra Inventory · MIT License · Not affiliated with NIST / CISA / KISA</div>
+      <div>
+        <a href="https://github.com/theshewaspretty/atalas_scope">Repository</a>
+        ·
+        <a href="../README.md">Docs</a>
+        ·
+        <a href="../SECURITY.md">Security</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

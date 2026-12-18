@@ -1,11 +1,11 @@
-﻿<#
+<#
 .SYNOPSIS
   Install Infra Inventory Agent on Windows — NO Python required on the target.
 
 .DESCRIPTION
   Place InfraAgent.exe next to this script (from GitHub Releases or build_windows_exe.ps1).
 
-  .\install.ps1 -Server 10.160.102.252 -Port 8000 -Token 'iit_...' -Http
+  .\install.ps1 -Server inventory.example.com -Port 8000 -Token 'iit_...' -Http
 #>
 [CmdletBinding()]
 param(

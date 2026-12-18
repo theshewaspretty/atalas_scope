@@ -5,7 +5,7 @@
 Self-hosted CMDB + ITAM + vulnerability management for on-prem and cloud VPC fleets.
 Read-only agents collect inventory; the web UI maps topology and matches NVD / CVSS / CISA KEV / KISA / EOL — uncertain matches stay labeled **needs review**.
 
-[한국어](docs/README.ko.md) · [中文](docs/README.zh.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Agent install](agent/install/README.md)
+[**Demo page**](demo/index.html) · [GitHub Pages](#github-pages-demo) · [한국어](docs/README.ko.md) · [中文](docs/README.zh.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Agent install](agent/install/README.md)
 
 **GitHub Topics:** `infrastructure` · `inventory` · `devops` · `self-hosted` · `cloud` · `asset-management`
 
@@ -111,7 +111,7 @@ Copy the prebuilt binary + install script only.
 cd /path/to/agent/install
 sudo bash ./install.sh --server inventory.example.com --port 8443 --token 'iit_...'
 # lab HTTP:
-sudo bash ./install.sh --server 10.160.102.252 --port 8000 --token 'iit_...' --http
+sudo bash ./install.sh --server inventory.example.com --port 8000 --token 'iit_...' --http
 
 infra-agent status
 infra-agent run-once
@@ -129,7 +129,7 @@ Set-ExecutionPolicy -Scope Process Bypass
 #    -Server / -Port = central inventory server
 #    -Token = from web UI (Agent Management → issue token), starts with iit_
 #    -Http is required when the server is plain HTTP (lab)
-.\install.ps1 -Server 10.160.102.252 -Port 8000 -Token 'iit_...' -Http
+.\install.ps1 -Server inventory.example.com -Port 8000 -Token 'iit_...' -Http
 
 # HTTPS production example (no -Http):
 # .\install.ps1 -Server inventory.example.com -Port 443 -Token 'iit_...'
@@ -173,6 +173,37 @@ Design docs: [Architecture](docs/ARCHITECTURE.md) · [DB schema](docs/DB_SCHEMA.
 | Later | Multi-node scheduler queue (Redis/RQ or similar), SSO (OIDC/SAML) |
 
 Honest limits today: Linux / Windows Server SKUs and most middleware detectors are covered by code + unit tests; not every SKU has been live-validated. PostgreSQL via Compose is the intended prod path — validate backups and TLS in your environment.
+
+---
+
+## GitHub Pages (demo)
+
+Static marketing/demo site (screenshots + quick start). No API keys, no private IPs.
+
+1. Commit and push `demo/`, root `index.html`, and `.nojekyll` to `master` (or `main`).
+2. GitHub → **Settings → Pages**
+3. **Build and deployment**
+   - Source: **Deploy from a branch**
+   - Branch: `master` (or `main`)
+   - Folder: **`/` (root)** ← not `/docs`
+4. Save. After 1–2 minutes open:
+
+```text
+https://theshewaspretty.github.io/atalas_scope/
+https://theshewaspretty.github.io/atalas_scope/demo/
+```
+
+5. Optional: repo **About → Website**에 위 URL을 넣습니다.
+
+Local preview (optional):
+
+```powershell
+cd <repo-root>
+python -m http.server 8080
+# http://127.0.0.1:8080/demo/
+```
+
+> Pages는 **정적 데모**만 호스팅합니다. 실제 앱(API·Agent·DB)은 Docker/서버에서 따로 실행하세요.
 
 ---
 

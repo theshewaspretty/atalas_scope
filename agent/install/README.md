@@ -9,7 +9,7 @@ Python is required only on a **build** machine (or use GitHub Actions Release ar
 2. On the target:
 
 ```bash
-sudo bash ./install.sh --server 10.160.102.252 --port 8000 --token 'iit_...' --http
+sudo bash ./install.sh --server inventory.example.com --port 8000 --token 'iit_...' --http
 ```
 
 Build (on Linux/WSL, not on every target):
@@ -29,7 +29,7 @@ cd C:\Users\server\Desktop\win
 Set-ExecutionPolicy -Scope Process Bypass   # if scripts are blocked
 
 # 1) Enroll (creates %ProgramData%\InfraAgent\agent.json)
-.\install.ps1 -Server 10.160.102.252 -Port 8000 -Token 'iit_...' -Http
+.\install.ps1 -Server inventory.example.com -Port 8000 -Token 'iit_...' -Http
 
 # 2) After install succeeds:
 .\InfraAgent.exe status
