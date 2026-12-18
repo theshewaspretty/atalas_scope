@@ -3,9 +3,19 @@
 온프레미스·멀티 클라우드(VPC) 서버의 자산을 Agent로 수집해 웹에서 관리하고(CMDB + ITAM),
 CVE / CVSS / CISA KEV / KISA 보호나라 / EOL과 연결해 취약점을 진단·조치하는 플랫폼입니다.
 
-- 영어 README: [../README.md](../README.md)
+**화면·데모 GIF·Docker 빠른 시작은 영문 README를 보세요:** [../README.md](../README.md)
+
 - 中文: [README.zh.md](README.zh.md)
-- 보안: [../SECURITY.md](../SECURITY.md) · Agent 설치 요약: [../agent/install/README.md](../agent/install/README.md)
+- 보안: [../SECURITY.md](../SECURITY.md) · 기여: [../CONTRIBUTING.md](../CONTRIBUTING.md) · Agent: [../agent/install/README.md](../agent/install/README.md)
+
+### Docker로 바로 실행 (권장)
+
+```bash
+export POSTGRES_PASSWORD='강한비밀번호'
+docker compose up --build -d
+# http://127.0.0.1:8000
+docker compose exec app cat /app/backend/data/initial_admin_password.txt
+```
 
 ---
 

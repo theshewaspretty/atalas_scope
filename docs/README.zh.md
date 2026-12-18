@@ -3,9 +3,19 @@
 通过只读 Agent 采集本地机房与多云（VPC）服务器的资产信息（CMDB + ITAM），
 并在 Web 平台中结合 **NVD CVE / CVSS / CISA KEV / KISA 保护国 / EOL** 进行漏洞诊断与处置管理。
 
-- English: [../README.md](../README.md)
+**截图、演示 GIF、Docker 快速开始见英文 README：** [../README.md](../README.md)
+
 - 한국어: [README.ko.md](README.ko.md)
-- 安全说明: [../SECURITY.md](../SECURITY.md) · Agent 安装: [../agent/install/README.md](../agent/install/README.md)
+- 安全: [../SECURITY.md](../SECURITY.md) · 贡献: [../CONTRIBUTING.md](../CONTRIBUTING.md) · Agent: [../agent/install/README.md](../agent/install/README.md)
+
+### Docker 快速启动（推荐）
+
+```bash
+export POSTGRES_PASSWORD='强密码'
+docker compose up --build -d
+# http://127.0.0.1:8000
+docker compose exec app cat /app/backend/data/initial_admin_password.txt
+```
 
 ---
 
