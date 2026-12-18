@@ -112,16 +112,34 @@ cd /path/to/agent/install
 sudo bash ./install.sh --server inventory.example.com --port 8443 --token 'iit_...'
 # lab HTTP:
 sudo bash ./install.sh --server 10.160.102.252 --port 8000 --token 'iit_...' --http
+
+infra-agent status
+infra-agent run-once
 ```
 
-**Windows** (admin PowerShell):
+**Windows** — copy `InfraAgent.exe` + `install.ps1` to a folder (e.g. `C:\Users\server\Desktop\win`), then use **Administrator PowerShell** (not plain `cmd`):
 
 ```powershell
-cd C:\path\to\agent\install
-.\install.ps1 -Server inventory.example.com -Port 8443 -Token 'iit_...'
-# lab HTTP:
+cd C:\Users\server\Desktop\win
+
+# If scripts are blocked, run once in this session:
+Set-ExecutionPolicy -Scope Process Bypass
+
+# 1) Enroll + register startup task (creates %ProgramData%\InfraAgent\agent.json)
+#    -Server / -Port = central inventory server
+#    -Token = from web UI (Agent Management → issue token), starts with iit_
+#    -Http is required when the server is plain HTTP (lab)
 .\install.ps1 -Server 10.160.102.252 -Port 8000 -Token 'iit_...' -Http
+
+# HTTPS production example (no -Http):
+# .\install.ps1 -Server inventory.example.com -Port 443 -Token 'iit_...'
+
+# 2) Only after install/enroll succeeds:
+.\InfraAgent.exe status
+.\InfraAgent.exe run-once
 ```
+
+> `.\InfraAgent.exe status` before `install.ps1` fails with “설정 파일이 없습니다” — that is expected. Enroll first.
 
 Build binaries on a build PC / CI (not on every target):  
 `./agent/install/build_linux.sh` · `.\agent\install\build_windows_exe.ps1`  

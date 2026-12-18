@@ -21,9 +21,23 @@ Build (on Linux/WSL, not on every target):
 
 ## Windows
 
+Copy `InfraAgent.exe` + `install.ps1` to the target (e.g. `C:\Users\server\Desktop\win`).  
+Use **Administrator PowerShell** (not plain `cmd`):
+
 ```powershell
+cd C:\Users\server\Desktop\win
+Set-ExecutionPolicy -Scope Process Bypass   # if scripts are blocked
+
+# 1) Enroll (creates %ProgramData%\InfraAgent\agent.json)
 .\install.ps1 -Server 10.160.102.252 -Port 8000 -Token 'iit_...' -Http
+
+# 2) After install succeeds:
+.\InfraAgent.exe status
+.\InfraAgent.exe run-once
 ```
+
+`-Http` is required for lab HTTP. Production HTTPS: omit `-Http`, use port 443.  
+Running `status` before `install.ps1` fails with “설정 파일이 없습니다” — enroll first.
 
 Build:
 

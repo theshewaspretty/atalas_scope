@@ -145,39 +145,34 @@ docker compose up -d
 웹 → **Agent Management → 등록 토큰 · 설치 안내 → 토큰 발급**  
 토큰(`iit_…`)은 **한 번만** 표시됩니다. 환경(On-Prem/VPC)을 지정하면 그 토큰으로 등록한 서버가 해당 환경에 배치됩니다.
 
-### 3.2 Windows — 원클릭 (권장)
+### 3.2 Windows — 바이너리만 (Python 불필요)
 
-관리자 PowerShell:
-
-```powershell
-cd agent\install
-.\install.ps1 -Server inventory.example.com -Port 8443 -Token 'iit_...'
-```
-
-효과:
-
-1. Agent 등록 (서버 URL = `https://inventory.example.com:8443`)
-2. Windows **시작 작업** `InfraAgent` 등록 (SYSTEM 계정)
-3. 즉시 수집 루프 시작
-
-**EXE처럼 쓰기 (대상에 Python 불필요)**
-
-빌드 PC에서:
+대상에 `InfraAgent.exe` + `install.ps1`만 복사 (예: `C:\Users\server\Desktop\win`).  
+**관리자 PowerShell**에서 실행 (일반 `cmd` 아님):
 
 ```powershell
-conda activate infra_inventory
-.\agent\install\build_windows_exe.ps1
-# → agent\dist\InfraAgent.exe
+cd C:\Users\server\Desktop\win
+
+# 실행 정책이 막히면 이 세션에서 한 번만:
+Set-ExecutionPolicy -Scope Process Bypass
+
+# 1) 등록 + 시작 작업 ( %ProgramData%\InfraAgent\agent.json 생성 )
+#    -Server / -Port = 중앙 서버
+#    -Token = 웹 Agent Management → 토큰 발급 (iit_...)
+#    HTTP 서버면 -Http 필수
+.\install.ps1 -Server 10.160.102.252 -Port 8000 -Token 'iit_...' -Http
+
+# HTTPS 운영 예 ( -Http 없음 ):
+# .\install.ps1 -Server inventory.example.com -Port 443 -Token 'iit_...'
+
+# 2) 설치/등록이 끝난 뒤에만:
+.\InfraAgent.exe status
+.\InfraAgent.exe run-once
 ```
 
-대상 서버에 `InfraAgent.exe` + `install.ps1`만 복사한 뒤 같은 `install.ps1` 명령을 실행합니다.  
-GitHub Release를 만들면 Actions 워크플로 `release-agent`가 EXE를 첨부할 수 있습니다.
+`install.ps1` 전에 `status`를 실행하면 “설정 파일이 없습니다”가 나옵니다. 정상입니다 — 먼저 등록하세요.
 
-로컬 시험(HTTP):
-
-```powershell
-.\install.ps1 -Server 127.0.0.1 -Port 8000 -Token 'iit_...' -Http
-```
+EXE 빌드(빌드 PC에서만): `.\agent\install\build_windows_exe.ps1`
 
 ### 3.3 Linux — 원클릭
 
