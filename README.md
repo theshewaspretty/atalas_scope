@@ -176,49 +176,6 @@ Honest limits today: Linux / Windows Server SKUs and most middleware detectors a
 
 ---
 
-## GitHub Pages (demo)
-
-Static marketing/demo site (screenshots + quick start). No API keys, no private IPs.
-
-1. Commit and push `demo/`, root `index.html`, and `.nojekyll` to `master` (or `main`).
-2. GitHub → **Settings → Pages**
-3. **Build and deployment**
-   - Source: **Deploy from a branch**
-   - Branch: `master` (or `main`)
-   - Folder: **`/` (root)** ← not `/docs`
-4. Save. After 1–2 minutes open:
-
-```text
-https://theshewaspretty.github.io/atalas_scope/
-https://theshewaspretty.github.io/atalas_scope/demo/
-```
-
-5. Optional: repo **About → Website**에 위 URL을 넣습니다.
-
-Local preview (optional):
-
-```powershell
-cd <repo-root>
-python -m http.server 8080
-# http://127.0.0.1:8080/demo/
-```
-
-> Pages는 **정적 데모**만 호스팅합니다. 실제 앱(API·Agent·DB)은 Docker/서버에서 따로 실행하세요.
-
----
-
-## Contributing
-
-See **[CONTRIBUTING.md](CONTRIBUTING.md)** for setup, tests, and PR expectations.  
-Never commit `backend/data/`, `backend/.env`, `*.key`, or `agent.json` — see [SECURITY.md](SECURITY.md).
-
-```bash
-cd backend && python -m pytest tests -q
-cd ../agent && python -m pytest tests -q
-cd ../frontend && npm run build
-```
-
----
 
 ## License
 
@@ -226,8 +183,3 @@ cd ../frontend && npm run build
 
 ---
 
-## Suggested GitHub repository topics
-
-When you publish the repo, add:
-
-`infrastructure` `inventory` `devops` `self-hosted` `cloud` `asset-management` `cmdb` `vulnerability-management` `fastapi` `react`
