@@ -39,31 +39,5 @@ cd ../frontend && npm run build
 
 CI runs the same checks on every PR (`.github/workflows/ci.yml`), including a guard against tracked secrets.
 
-## Secrets
-
-Never commit:
-
-- `backend/data/` (DB, keys, initial admin password)
-- `backend/.env`, `agent.json`, `*.key`, enrollment tokens
-
 See [SECURITY.md](SECURITY.md).
 
-## Screenshots / demo media
-
-Product screenshots live in `docs/screenshots/`. If you refresh them:
-
-1. Run the app with sample or real data clearly labeled.
-2. Capture Dashboard, Topology, Servers, CVSS, Agents.
-3. Regenerate `demo.gif` / `demo.mp4` (see scripts or Pillow/imageio).
-4. Do not commit `docs/screenshots/.token`.
-
-## Pull requests
-
-- Keep sample vs real inventory data clearly labeled (`data_source`).
-- Do not claim unverified collectors or cloud connectors as production-proven.
-- Prefer small, reviewable PRs.
-- Update README screenshots when UI chrome changes materially.
-
-## Suggested repository topics
-
-`infrastructure` `inventory` `devops` `self-hosted` `cloud` `asset-management`
